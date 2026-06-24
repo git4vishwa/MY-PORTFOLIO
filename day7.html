@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full Stack Developer Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #ffffff;
+      }
+
+      header {
+        background: #000000;
+        color: white;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      nav h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 2rem;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        position: relative;
+      }
+
+      nav a:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        color: white;
+        padding: 8rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            circle at 20% 50%,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 0.8s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .hero .subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.95;
+        font-weight: 300;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: #0066cc;
+        color: white;
+        padding: 0.9rem 2.3rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 102, 204, 0.3);
+        margin: 0 0.5rem;
+      }
+
+      .cta-button:hover {
+        background: #0052a3;
+        box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4);
+      }
+
+      .cta-button.secondary {
+        background: transparent;
+        color: #0066cc;
+        border: 2px solid #0066cc;
+      }
+
+      .cta-button.secondary:hover {
+        background: #0066cc;
+        color: white;
+      }
+
+      /* Sections */
+      section {
+        padding: 5rem 0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      section:last-child {
+        border-bottom: none;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: #000000;
+        text-align: center;
+        position: relative;
+        padding-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: #0066cc;
+        border-radius: 2px;
+      }
+
+      /* About Section */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text h3 {
+        color: #000000;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .about-text p {
+        margin-bottom: 1.2rem;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #555;
+      }
+
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .stat-box {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 102, 204, 0.15);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0066cc;
+      }
+
+      .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+
+      .about-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0066cc20 0%, #0066cc10 100%);
+        border-radius: 15px;
+        padding: 2rem;
+        height: 100%;
+      }
+
+      .about-image p {
+        font-size: 6rem;
+      }
+
+      /* Highlights Section */
+      .highlights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .highlight-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-top: 3px solid #0066cc;
+      }
+
+      .highlight-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 102, 204, 0.15);
+      }
+
+      .highlight-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .highlight-card h3 {
+        color: #000000;
+        margin-bottom: 0.8rem;
+        font-weight: 700;
+      }
+
+      .highlight-card p {
+        color: #666;
+        font-size: 0.95rem;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .project-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 15px 40px rgba(0, 102, 204, 0.2);
+      }
+
+      .project-card-header {
+        background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        color: white;
+        padding: 2rem 1.5rem;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .project-card h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.4rem;
+      }
+
+      .project-card-body {
+        padding: 2rem;
+      }
+
+      .project-category {
+        display: inline-block;
+        background: rgba(0, 102, 204, 0.15);
+        color: #0066cc;
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+      }
+
+      .project-card p {
+        color: #666;
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.2rem 0;
+      }
+
+      .tech-tag {
+        background: #ecf0f1;
+        color: #000000;
+        padding: 0.4rem 0.9rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .tech-tag:hover {
+        background: #0066cc;
+        color: white;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .project-link {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .project-link:hover {
+        color: #0052a3;
+        transform: translateX(3px);
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .skill-category {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .skill-category:hover {
+        box-shadow: 0 5px 25px rgba(0, 102, 204, 0.1);
+        transform: translateY(-5px);
+      }
+
+      .skill-category h3 {
+        color: #000000;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+      }
+
+      .skill-item {
+        margin-bottom: 1.2rem;
+      }
+
+      .skill-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #555;
+      }
+
+      .skill-percentage {
+        color: #0066cc;
+        font-weight: 700;
+      }
+
+      .skill-bar {
+        width: 100%;
+        height: 10px;
+        background: #e8e8e8;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .skill-level {
+        height: 100%;
+        background: #0066cc;
+        border-radius: 5px;
+        animation: growWidth 0.6s ease;
+      }
+
+      @keyframes growWidth {
+        from {
+          width: 0 !important;
+        }
+      }
+
+      /* Contact Section */
+      .contact-content {
+        text-align: center;
+        background: white;
+        padding: 3rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-content p {
+        color: #666;
+        margin-bottom: 2rem;
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2.5rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: #0066cc;
+        color: white;
+        text-decoration: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 102, 204, 0.3);
+      }
+
+      .contact-link:hover {
+        background: #0052a3;
+        box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4);
+      }
+
+      /* Footer */
+      footer {
+        background: #000000;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 768px) {
+        .about {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        nav a {
+          margin-left: 0;
+        }
+
+        nav h1 {
+          margin-bottom: 1rem;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+
+        .about-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header/Navigation -->
+    <header>
+      <nav>
+        <h1>Portfolio</h1>
+        <div>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Vishwa S M</h1>
+        <p class="subtitle">Full Stack Developer | Web Application Architect</p>
+        <p>
+          Transforming ideas into powerful, scalable web solutions with modern
+          technologies
+        </p>
+        <div>
+          <a href="#projects" class="cta-button">Explore My Work</a>
+          <a href="#contact" class="cta-button secondary">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+      <h2>About Me</h2>
+      <div class="about">
+        <div class="about-text">
+          <h3>Professional Background</h3>
+          <p>
+            As a dedicated full stack developer, I specialize in building
+            scalable, high-performance web applications. With a strong
+            foundation in both frontend and backend technologies, I create
+            comprehensive solutions that solve real-world business challenges.
+          </p>
+          <p>
+            My technical expertise spans modern web development practices, with
+            a focus on writing clean, maintainable code and implementing best
+            practices throughout the development lifecycle.
+          </p>
+          <p>
+            I'm committed to continuous learning and staying current with
+            industry trends. My goal is to deliver applications that not only
+            meet technical requirements but also provide exceptional user
+            experiences and drive business value.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-box">
+              <div class="stat-number">5+</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">3+</div>
+              <div class="stat-label">Years Learning</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">8</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Commitment</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <p>💻</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="container">
+      <h2>What I Offer</h2>
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="highlight-icon">▸</div>
+          <h3>Frontend Development</h3>
+          <p>
+            Creating responsive, user-centric interfaces with modern frameworks
+            and best practices in web design.
+          </p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">▸</div>
+          <h3>Backend Development</h3>
+          <p>
+            Building robust, scalable server-side solutions with Node.js,
+            Express, and modern database technologies.
+          </p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">▸</div>
+          <h3>Full Stack Integration</h3>
+          <p>
+            Delivering complete end-to-end solutions with optimal performance,
+            security, and user experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container">
+      <h2>My Projects</h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <span class="project-category">E-Commerce Platform</span>
+            <h3>Surge</h3>
+            <p>Shopping Application for Surgical Items</p>
+          </div>
+          <div class="project-card-body">
+            <p>
+              A comprehensive, full-featured e-commerce platform specifically
+              designed for surgical items. This project showcases expertise in
+              building complete end-to-end web applications with secure payment
+              processing, user authentication, and inventory management.
+            </p>
+            <p style="color: #999; font-size: 0.9rem">
+              <strong>Features:</strong> Product catalog, User authentication,
+              Shopping cart, Order management, Responsive design
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">HTML/CSS</span>
+              <span class="tech-tag">Figma (UI/UX)</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/git4vishwa" class="project-link"
+                >View Code →</a
+              >
+              <a href="#" class="project-link">Live Demo →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <span class="project-category">Web Application</span>
+            <h3>Project in Development</h3>
+            <p>Full Stack Solution</p>
+          </div>
+          <div class="project-card-body">
+            <p>
+              A comprehensive web application showcasing modern development
+              practices and scalable architecture. This project demonstrates
+              proficiency in building complete solutions with both frontend and
+              backend components.
+            </p>
+            <p style="color: #999; font-size: 0.9rem">
+              <strong>Focus Areas:</strong> User Authentication, Data
+              Management, API Integration, Performance Optimization
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Frontend</span>
+              <span class="tech-tag">Backend</span>
+              <span class="tech-tag">Database</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <span class="project-category">Web Application</span>
+            <h3>Project in Development</h3>
+            <p>Full Stack Solution</p>
+          </div>
+          <div class="project-card-body">
+            <p>
+              A comprehensive web application showcasing modern development
+              practices and scalable architecture. This project demonstrates
+              proficiency in building complete solutions with both frontend and
+              backend components.
+            </p>
+            <p style="color: #999; font-size: 0.9rem">
+              <strong>Focus Areas:</strong> User Authentication, Data
+              Management, API Integration, Performance Optimization
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Frontend</span>
+              <span class="tech-tag">Backend</span>
+              <span class="tech-tag">Database</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+      <h2>My Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Frontend Development</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>HTML / CSS</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>JavaScript</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 75%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>UI/UX Design (Figma)</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 75%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Responsive Design</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 85%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>Backend Development</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Node.js / Express</span>
+              <span class="skill-percentage">94%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 94%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Database Design</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Server Architecture</span>
+              <span class="skill-percentage">92%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 92%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>API Development</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>Tools & Expertise</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Git / GitHub</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Problem Solving</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Code Quality & Best Practices</span>
+              <span class="skill-percentage">88%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 88%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Communication & Collaboration</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 85%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <div class="contact-content">
+        <p>
+          I'm available for new opportunities and collaborative projects. Feel
+          free to reach out to discuss potential collaborations or professional
+          inquiries.
+        </p>
+        <p style="font-size: 0.95rem; color: #999">
+          📧 Email: vishwamurugan3411@gmail.com
+        </p>
+        <div class="contact-links">
+          <a
+            href="mailto:vishwamurugan3411@gmail.com"
+            class="contact-link"
+            title="Email"
+            >✉️</a
+          >
+          <a
+            href="https://github.com/git4vishwa"
+            class="contact-link"
+            title="GitHub"
+            target="_blank"
+            >⚡</a
+          >
+          <a
+            href="https://linkedin.com/in/vishwa3411"
+            class="contact-link"
+            title="LinkedIn"
+            target="_blank"
+            >in</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2024 Vishwa S M. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
